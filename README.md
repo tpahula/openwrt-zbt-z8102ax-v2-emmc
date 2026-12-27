@@ -26,7 +26,7 @@ Tested on hardware with GPT layout: `gpt`, `u-boot-env`, `rf`, `fip`, `kernel`, 
 - `openwrt-mediatek-filogic-zbtlink_zbt-z8102ax-v2-emmc.manifest` — Included packages manifest (with LuCI).
 - `sha256sums` — SHA256 checksums for the release images.
 
-Prebuilt firmware images (`squashfs-sysupgrade.bin` and `initramfs-kernel.bin`, with LuCI) are attached to the [GitHub Release](../../releases).
+Prebuilt firmware images (`squashfs-sysupgrade.bin` and `initramfs-kernel.bin`, with LuCI) are located in `firmware/`.
 
 ## Applying the patch
 
