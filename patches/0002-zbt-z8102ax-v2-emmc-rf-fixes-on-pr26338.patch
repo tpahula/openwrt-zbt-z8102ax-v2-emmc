@@ -1,0 +1,92 @@
+diff --git a/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts b/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts
+index 98e4eb1..9bfdca7 100644
+--- a/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts
++++ b/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts
+@@ -42,7 +42,7 @@
+ 		button-wps {
+ 			label = "wps";
+ 			linux,code = <KEY_WPS_BUTTON>;
+-			gpios = <&pio 0 GPIO_ACTIVE_LOW>;
++			gpios = <&pio 0 GPIO_ACTIVE_HIGH>;
+ 		};
+ 	};
+ 
+@@ -75,7 +75,7 @@
+ 		};
+ 
+ 		led_status_5g2: 5g2 {
+-			gpios = <&pio 14 GPIO_ACTIVE_LOW>;
++			gpios = <&pio 13 GPIO_ACTIVE_LOW>;
+ 			color = <LED_COLOR_ID_BLUE>;
+ 			function = LED_FUNCTION_USB;
+ 			function-enumerator = <1>;
+@@ -93,7 +93,7 @@
+ 		compatible = "gpio-export";
+ 
+ 		pcie {
+-			gpio-export,name = "pcie_power";
++			gpio-export,name = "pcie";
+ 			gpio-export,output = <1>;
+ 			gpios = <&pio 3 GPIO_ACTIVE_HIGH>;
+ 		};
+@@ -112,14 +112,14 @@
+ 
+ 		sim1 {
+ 			gpio-export,name = "sim1";
+-			gpio-export,output = <0>;
+-			gpios = <&pio 6 GPIO_ACTIVE_LOW>;
++			gpio-export,output = <1>;
++			gpios = <&pio 6 GPIO_ACTIVE_HIGH>;
+ 		};
+ 
+ 		sim2 {
+ 			gpio-export,name = "sim2";
+-			gpio-export,output = <0>;
+-			gpios = <&pio 7 GPIO_ACTIVE_LOW>;
++			gpio-export,output = <1>;
++			gpios = <&pio 7 GPIO_ACTIVE_HIGH>;
+ 		};
+ 	};
+ };
+@@ -160,10 +160,6 @@
+ 		compatible = "mediatek,mt7531";
+ 		reg = <31>;
+ 		reset-gpios = <&pio 39 GPIO_ACTIVE_HIGH>;
+-		interrupt-controller;
+-		#interrupt-cells = <1>;
+-		interrupt-parent = <&pio>;
+-		interrupts = <38 IRQ_TYPE_LEVEL_HIGH>;
+ 	};
+ };
+ 
+@@ -190,16 +186,8 @@
+ 			compatible = "block-device";
+ 
+ 			partitions {
+-				block-partition-env {
+-					partname = "u-boot-env";
+-
+-					nvmem-layout {
+-						compatible = "u-boot,env";
+-					};
+-				};
+-
+ 				block-partition-factory {
+-					partname = "factory";
++					partname = "rf";
+ 
+ 					nvmem-layout {
+ 						compatible = "fixed-layout";
+diff --git a/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11_fix_wifi_mac b/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11_fix_wifi_mac
+index 6641109..36161ff 100644
+--- a/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11_fix_wifi_mac
++++ b/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11_fix_wifi_mac
+@@ -343,7 +343,7 @@ case "$board" in
+ 		[ "$PHYNBR" = "1" ] && macaddr_setbit_la $(macaddr_add $addr -0x300000) > /sys${DEVPATH}/macaddress
+ 		;;
+ 	zbtlink,zbt-z8102ax-v2-emmc)
+-		addr=$(mmc_get_mac_binary factory 0x4)
++		addr=$(mmc_get_mac_binary rf 0x4)
+ 		[ "$PHYNBR" = "1" ] && macaddr_add $addr 1 > /sys${DEVPATH}/macaddress
+ 		;;
+ esac
