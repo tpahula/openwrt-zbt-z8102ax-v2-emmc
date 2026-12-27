@@ -20,15 +20,22 @@ Tested on hardware with GPT layout: `gpt`, `u-boot-env`, `rf`, `fip`, `kernel`, 
 
 ## Contents
 
+- `patches/0001-zbt-z8102ax-v2-emmc-openwrt-25.12.7.patch` — Full 8-file patch ported cleanly to **OpenWrt `v25.12.7`** (latest stable release).
 - `patches/0001-zbt-z8102ax-v2-emmc-full.patch` — Full 8-file patch against OpenWrt `main` (PR #26338 + fixes).
 - `patches/0002-zbt-z8102ax-v2-emmc-rf-fixes-on-pr26338.patch` — Incremental 2-file patch on top of PR #26338 (`ab5f46438e`).
+- `firmware/25.12.7/` — Prebuilt **OpenWrt 25.12.7** LuCI firmware images (`squashfs-sysupgrade.bin`, `initramfs-kernel.bin`, manifest, `sha256sums`).
+- `firmware/` — Prebuilt OpenWrt snapshot LuCI firmware images.
 - `dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts` — Final patched Device Tree source.
-- `openwrt-mediatek-filogic-zbtlink_zbt-z8102ax-v2-emmc.manifest` — Included packages manifest (with LuCI).
-- `sha256sums` — SHA256 checksums for the release images.
-
-Prebuilt firmware images (`squashfs-sysupgrade.bin` and `initramfs-kernel.bin`, with LuCI) are located in `firmware/`.
 
 ## Applying the patch
+
+On **OpenWrt `v25.12.7`** (recommended stable release):
+
+```bash
+git clone --depth=1 --branch v25.12.7 https://github.com/openwrt/openwrt.git
+cd openwrt
+git apply /path/to/patches/0001-zbt-z8102ax-v2-emmc-openwrt-25.12.7.patch
+```
 
 On a fresh OpenWrt `main` checkout:
 
