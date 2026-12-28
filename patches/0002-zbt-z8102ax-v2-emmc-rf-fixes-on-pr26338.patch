@@ -1,5 +1,5 @@
 diff --git a/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts b/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts
-index 98e4eb1..9bfdca7 100644
+index 1414a59..71a7e80 100644
 --- a/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts
 +++ b/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts
 @@ -42,7 +42,7 @@
@@ -11,15 +11,6 @@ index 98e4eb1..9bfdca7 100644
  		};
  	};
  
-@@ -75,7 +75,7 @@
- 		};
- 
- 		led_status_5g2: 5g2 {
--			gpios = <&pio 14 GPIO_ACTIVE_LOW>;
-+			gpios = <&pio 13 GPIO_ACTIVE_LOW>;
- 			color = <LED_COLOR_ID_BLUE>;
- 			function = LED_FUNCTION_USB;
- 			function-enumerator = <1>;
 @@ -93,7 +93,7 @@
  		compatible = "gpio-export";
  

@@ -27,7 +27,7 @@ index 1d3bfb3..dc1ca89 100644
  glinet,gl-be14000)
 diff --git a/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts b/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts
 new file mode 100644
-index 0000000..9bfdca7
+index 0000000..71a7e80
 --- /dev/null
 +++ b/target/linux/mediatek/dts/mt7981b-zbtlink-zbt-z8102ax-v2-emmc.dts
 @@ -0,0 +1,291 @@
@@ -83,7 +83,7 @@ index 0000000..9bfdca7
 +		compatible = "gpio-leds";
 +
 +		led_status_red: red {
-+			gpios = <&pio 9 GPIO_ACTIVE_HIGH>;
++			gpios = <&pio 9 GPIO_ACTIVE_LOW>;
 +			color = <LED_COLOR_ID_RED>;
 +			function = LED_FUNCTION_STATUS;
 +		};
@@ -102,14 +102,14 @@ index 0000000..9bfdca7
 +
 +		led_status_5g1: 5g1 {
 +			gpios = <&pio 8 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_BLUE>;
++			color = <LED_COLOR_ID_GREEN>;
 +			function = LED_FUNCTION_USB;
 +			function-enumerator = <0>;
 +		};
 +
 +		led_status_5g2: 5g2 {
 +			gpios = <&pio 13 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_BLUE>;
++			color = <LED_COLOR_ID_GREEN>;
 +			function = LED_FUNCTION_USB;
 +			function-enumerator = <1>;
 +		};
